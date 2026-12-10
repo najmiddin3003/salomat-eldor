@@ -1,0 +1,7 @@
+node_modules
+.env
+maxfiy.key
+zaxira
+data.json
+tts-cache
+*.bat

@@ -1,0 +1,31 @@
+# nginx namunasi: HTTPS -> Node.js (localhost:3000). Domen va sertifikat yo'llarini o'zgartiring.
+# Sertifikat: certbot --nginx -d navbat.example.uz
+server {
+    listen 80;
+    server_name navbat.example.uz;
+    return 301 https://$host$request_uri;
+}
+server {
+    listen 443 ssl http2;
+    server_name navbat.example.uz;
+    ssl_certificate     /etc/letsencrypt/live/navbat.example.uz/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/navbat.example.uz/privkey.pem;
+
+    client_max_body_size 6m;          # ovoz yozib yuklash uchun
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;   # .env da TRUST_PROXY=1
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+    # Jonli yangilanishlar (SSE): uzilmasin va buferlanmasin
+    location /api/events {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Connection '';
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+}

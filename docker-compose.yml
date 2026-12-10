@@ -1,0 +1,20 @@
+# Server + MongoDB birga: docker compose up -d
+# Avval .env faylini to'ldiring (MAXFIY_KALIT, ADMIN_PAROL, PUBLIC_URL).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+volumes:
+  mongo-data:

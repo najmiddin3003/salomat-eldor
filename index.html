@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Markaziy shifoxona: navbat tizimi</title>
+    <meta name="theme-color" content="#0e7a6b">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=" http://www.w3.org/2000/svg"
+        viewBox="0 0 64 64" %3E%3Crect width="64" height="64" rx="16" fill="%230e7a6b" /%3E%3Cpath
+        d="M27 11h10a3 3 0 0 1 3 3v10h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H40v10a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3V40H14a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3h10V14a3 3 0 0 1 3-3z"
+        fill="%23fff" /%3E%3Ccircle cx="32" cy="32" r="7" fill="%230e7a6b" /%3E%3Ccircle cx="32" cy="32" r="3.2"
+        fill="%237fe0c9" /%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mbar">
+        <button class="burger" id="btnMenu" type="button" aria-label="Menyuni ochish" aria-expanded="false"
+            aria-controls="sidebar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+        </button>
+        <strong class="hname">Markaziy shifoxona</strong>
+    </div>
+    <div class="backdrop" id="backdrop"></div>
+
+    <header class="top" id="sidebar">
+        <div class="brand">
+            <svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="16" fill="#0e7a6b" />
+                <path
+                    d="M27 11h10a3 3 0 0 1 3 3v10h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H40v10a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3V40H14a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3h10V14a3 3 0 0 1 3-3z"
+                    fill="#fff" />
+                <circle cx="32" cy="32" r="7" fill="#0e7a6b" />
+                <circle cx="32" cy="32" r="3.2" fill="#7fe0c9" />
+            </svg>
+            <div>
+                <h1 class="hname">Markaziy shifoxona</h1>
+                <p class="tagline">Sog'ligingiz — markazda</p>
+            </div>
+        </div>
+        <nav class="tabs" role="tablist">
+            <button class="tab active" data-tab="reg" role="tab" aria-selected="true">Registratura</button>
+            <button class="tab" data-tab="doc" role="tab" aria-selected="false">Shifokor paneli</button>
+            <button class="tab" data-tab="board" role="tab" aria-selected="false">Tablo</button>
+            <button class="tab" data-tab="info" role="tab" aria-selected="false">Ma'lumotlar</button>
+            <button class="tab" data-tab="adm" role="tab" aria-selected="false">Admin</button>
+        </nav>
+        <button class="btn sm" id="btnSound" type="button">Ovoz: yoqilgan</button>
+        <button class="btn sm" id="btnTest" type="button">Ovozni sinash</button>
+        <button class="btn sm" id="btnTheme" type="button">Qorong'i / yorug'</button>
+        <button class="btn sm" id="btnLogout" type="button" hidden>Chiqish</button>
+        <div class="support" id="support" hidden></div>
+        <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <main>
+        <!-- REGISTRATURA -->
+        <section id="reg" class="panel active">
+            <div class="stats" id="stats"></div>
+            <div class="grid2">
+                <form id="regForm" class="card" autocomplete="off">
+                    <h2>Yangi bemor</h2>
+                    <label>Ism-familiya
+                        <input type="text" id="fName" required minlength="3" placeholder="Masalan: Aliyev Vali">
+                    </label>
+                    <label>Telefon
+                        <input type="tel" id="fPhone" required placeholder="+998 90 123 45 67">
+                    </label>
+                    <p class="patient-hint" id="patientHint" hidden></p>
+                    <label>Shifokor
+                        <select id="fDoctor" required></select>
+                    </label>
+                    <label>Qabul turi
+                        <select id="fPriority">
+                            <option value="0">Oddiy navbat</option>
+                            <option value="1">Imtiyozli (nogiron, keksa, homilador)</option>
+                            <option value="2">Shoshilinch</option>
+                        </select>
+                    </label>
+                    <label>To'lov <small class="muted" id="fPayPrice"></small>
+                        <select id="fPay">
+                            <option value="">Hozir to'lanmadi</option>
+                            <option value="naqd">Naqd pul</option>
+                            <option value="karta">Plastik karta (Uzcard / Humo)</option>
+                            <option value="click">Click</option>
+                            <option value="payme">Payme</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="btn primary">Navbat berish</button>
+                    <p class="error" id="formError" role="alert"></p>
+                </form>
+
+                <div class="card" id="ticketBox">
+                    <h2>Talon</h2>
+                    <div class="empty" id="ticketEmpty">Navbat berilgach, talon shu yerda chiqadi.</div>
+                    <div id="ticket" hidden></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <h2>Navbatlar ro'yxati</h2>
+                    <input type="search" id="search" placeholder="Ism, telefon yoki raqam bo'yicha qidirish">
+                    <select id="filterDoctor"></select>
+                    <select id="filterStatus">
+                        <option value="all">Hamma holatlar</option>
+                        <option value="waiting">Kutmoqda</option>
+                        <option value="called">Chaqirildi</option>
+                        <option value="done">Qabul qilindi</option>
+                        <option value="skipped">O'tkazib yuborildi</option>
+                        <option value="cancelled">Bekor qilindi</option>
+                    </select>
+                    <button class="btn sm" id="btnExport" type="button">Excel (CSV) yuklab olish</button>
+                    <button class="btn sm warn" id="btnClear" type="button">Kunni tozalash</button>
+                </div>
+                <div class="tablewrap">
+                    <table class="stack">
+                        <thead>
+                            <tr>
+                                <th>Raqam</th>
+                                <th>Bemor</th>
+                                <th>Shifokor</th>
+                                <th>Vaqt</th>
+                                <th>Holat</th>
+                                <th>To'lov</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHIFOKOR -->
+        <section id="doc" class="panel">
+            <div class="card">
+                <div class="toolbar">
+                    <h2>Shifokor paneli</h2>
+                    <select id="docSelect"></select>
+                </div>
+                <div class="current" id="current"></div>
+                <div class="actions">
+                    <button class="btn primary big" id="btnNext">Keyingisini chaqirish</button>
+                    <button class="btn" id="btnRecall">Qayta chaqirish</button>
+                    <button class="btn" id="btnDone">Qabulni tugatish</button>
+                    <button class="btn warn" id="btnSkip">O'tkazib yuborish</button>
+                    <button class="btn" id="btnBreak">Tanaffusga chiqish</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Kutayotganlar</h2>
+                <ol class="waitlist" id="waitlist"></ol>
+            </div>
+        </section>
+
+        <!-- TABLO -->
+        <section id="board" class="panel">
+            <button class="btn soundlock" id="btnUnlock" type="button" hidden>Chaqiruv ovozi eshitilishi uchun shu yerni
+                bir
+                marta bosing</button>
+            <header class="boardhead">
+                <svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 64 64">
+                    <rect width="64" height="64" rx="16" fill="#0e7a6b" />
+                    <path
+                        d="M27 11h10a3 3 0 0 1 3 3v10h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H40v10a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3V40H14a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3h10V14a3 3 0 0 1 3-3z"
+                        fill="#fff" />
+                    <circle cx="32" cy="32" r="7" fill="#0e7a6b" />
+                    <circle cx="32" cy="32" r="3.2" fill="#7fe0c9" />
+                </svg>
+                <div class="bh-name"><b class="hname">Markaziy shifoxona</b><span class="tagline">Sog'ligingiz —
+                        markazda</span></div>
+                <div class="bh-clock" id="boardClock">--:--</div>
+            </header>
+            <div class="ticker" id="ticker" hidden><span id="tickerText"></span></div>
+            <div class="boardgrid" id="boardGrid"></div>
+            <p class="hint"><button class="btn" id="btnFull" type="button">To'liq ekran</button></p>
+            <p class="hint">Bu oynani televizorga chiqaring. Ma'lumotlar avtomatik yangilanadi.</p>
+        </section>
+        <!-- MA'LUMOTLAR: hamma ko'radi, faqat admin o'zgartiradi -->
+        <section id="info" class="panel">
+            <div class="subtabs" id="subtabs">
+                <button class="active" type="button" data-sub="hosp">Shifoxona</button>
+                <button type="button" data-sub="docs">Shifokorlar</button>
+                <button type="button" data-sub="pats">Bemorlar bazasi</button>
+            </div>
+
+            <div class="info-grid" id="hospArea">
+                <form id="hospForm" class="card" autocomplete="off" novalidate>
+                    <h2>Shifoxona ma'lumotlarini kiritish</h2>
+                    <label>Shifoxona nomi<input id="hName" maxlength="80" placeholder="Markaziy shifoxona"></label>
+                    <label>Manzil<input id="hAddress" maxlength="200"
+                            placeholder="Toshkent sh., Yunusobod t., 12-uy"></label>
+                    <div class="row2">
+                        <label>Qavatlar soni<input id="hFloors" type="number" min="0" max="200" placeholder="4"></label>
+                        <label>Xonalar soni<input id="hRooms" type="number" min="0" max="20000"
+                                placeholder="120"></label>
+                    </div>
+                    <div class="row2">
+                        <label>Shifokorlar soni<input id="hDoctors" type="number" min="0" max="20000"></label>
+                        <label>Registratura telefoni<input id="hPhone" type="tel"
+                                placeholder="+998 71 123 45 67"></label>
+                    </div>
+                    <label>Admin telefoni (nosozlik bo'lsa hammaga ko'rinadi)<input id="hAdminPhone" type="tel"
+                            placeholder="+998 94 123 45 67"></label>
+                    <p class="hint-sm">Shifokorlar sonini bo'sh qoldirsangiz, «Shifokorlar» ro'yxatidagi son avtomatik
+                        ko'rsatiladi.</p>
+                    <label>Ish vaqti<input id="hHours" maxlength="80" placeholder="Du–Sh, 08:00 – 17:00"></label>
+                    <label>Qisqacha ma'lumot<textarea id="hAbout" rows="3" maxlength="600"
+                            placeholder="Masalan: shoshilinch yordam bo'limi 24 soat ishlaydi"></textarea></label>
+                    <div class="actions">
+                        <button class="btn primary" type="submit">Saqlash</button>
+                    </div>
+                    <p class="error" id="hospError" role="alert"></p>
+                </form>
+                <div class="card">
+                    <h2 id="hospTitle">Markaziy shifoxona</h2>
+                    <div class="hstats" id="hospStats"></div>
+                    <dl class="hdl" id="hospDetails"></dl>
+                    <div class="support-box" id="hospSupport"></div>
+                </div>
+            </div>
+
+            <div class="info-grid" id="docArea">
+                <form id="infoForm" class="card" autocomplete="off">
+                    <h2 id="infoTitle">Yangi shifokor qo'shish</h2>
+                    <label>Ism-familiya<input id="iName" required maxlength="80" placeholder="Dr. Aliyev Vali"></label>
+                    <div class="row2">
+                        <label>Mutaxassislik<input id="iDept" required maxlength="60" placeholder="Xirurg"></label>
+                        <label>Toifa
+                            <select id="iCat">
+                                <option value="">Ko'rsatilmagan</option>
+                                <option>Oliy toifa</option>
+                                <option>Birinchi toifa</option>
+                                <option>Ikkinchi toifa</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="row2">
+                        <label>Xona<input id="iRoom" required maxlength="40" placeholder="301-xona"></label>
+                        <label>Talon harfi (1-2 lotin harfi)<input id="iPrefix" required maxlength="2"
+                                placeholder="X"></label>
+                    </div>
+                    <div class="row2">
+                        <label>Qabul narxi (so'm)<input id="iPrice" type="number" min="0" step="1000"
+                                placeholder="80000"></label>
+                        <label>Ish tajribasi (yil)<input id="iExp" type="number" min="0" max="70"
+                                placeholder="10"></label>
+                    </div>
+                    <div class="row2">
+                        <label>Ish boshlanishi<input id="iFrom" type="time" value="08:00"></label>
+                        <label>Ish tugashi<input id="iTo" type="time" value="17:00"></label>
+                    </div>
+                    <label>Telefon<input id="iPhone" type="tel" placeholder="+998 90 123 45 67"></label>
+                    <fieldset class="days" id="iDays">
+                        <legend>Ish kunlari</legend>
+                    </fieldset>
+                    <label>Qo'shimcha ma'lumot<textarea id="iNote" rows="3" maxlength="500"
+                            placeholder="Masalan: qabul faqat yozilish orqali"></textarea></label>
+                    <div class="actions">
+                        <button class="btn primary" type="submit" id="iSave">Qo'shish</button>
+                        <button class="btn" type="button" id="iCancel" hidden>Bekor qilish</button>
+                    </div>
+                    <p class="error" id="infoError" role="alert"></p>
+                </form>
+                <div class="card">
+                    <div class="toolbar">
+                        <h2>Shifokorlar va qabul narxlari</h2>
+                        <input type="search" id="infoSearch" placeholder="Ism, mutaxassislik yoki xona">
+                    </div>
+                    <div class="doclist" id="infoList"></div>
+                </div>
+            </div>
+
+            <div class="info-grid" id="patArea" hidden>
+                <form id="patForm" class="card" autocomplete="off">
+                    <h2 id="patTitle">Yangi bemor kiritish</h2>
+                    <label>Ism-familiya<input id="pName" required maxlength="100"
+                            placeholder="Aliyev Vali Karimovich"></label>
+                    <div class="row2">
+                        <label>Telefon<input id="pPhone" type="tel" placeholder="+998 90 123 45 67"></label>
+                        <label>Tug'ilgan sana<input id="pBirth" class="uzdate" data-min-year="1900"></label>
+                    </div>
+                    <label>Jinsi
+                        <select id="pGender">
+                            <option value="">Ko'rsatilmagan</option>
+                            <option>Erkak</option>
+                            <option>Ayol</option>
+                        </select>
+                    </label>
+                    <label>Manzil<input id="pAddress" maxlength="200"
+                            placeholder="Toshkent sh., Chilonzor t., 5-uy"></label>
+                    <label>Izoh (kasallik tarixi, allergiya va h.k.)<textarea id="pNote" rows="3"
+                            maxlength="500"></textarea></label>
+                    <div class="actions">
+                        <button class="btn primary" type="submit" id="pSave">Qo'shish</button>
+                        <button class="btn" type="button" id="pCancel" hidden>Bekor qilish</button>
+                    </div>
+                    <p class="error" id="patError" role="alert"></p>
+                </form>
+                <div class="card">
+                    <div class="toolbar">
+                        <h2>Bemorlar bazasi</h2>
+                        <input type="search" id="patSearch" placeholder="Ism, telefon yoki manzil">
+                    </div>
+                    <p class="muted" id="patNote"></p>
+                    <div class="tablewrap">
+                        <table class="stack">
+                            <thead>
+                                <tr>
+                                    <th>Bemor</th>
+                                    <th>Telefon</th>
+                                    <th>Tug'ilgan sana</th>
+                                    <th>Manzil</th>
+                                    <th>Izoh</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="patRows"></tbody>
+                        </table>
+                    </div>
+                    <div class="subform" id="visitsBox" hidden>
+                        <h3 id="visitsTitle">Tashriflar tarixi</h3>
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Sana</th>
+                                        <th>Talon</th>
+                                        <th>Shifokor</th>
+                                        <th>Holat</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="visitRows"></tbody>
+                            </table>
+                        </div>
+                        <div class="actions"><button class="btn" type="button" id="visitsClose">Yopish</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ADMIN -->
+        <section id="adm" class="panel">
+            <div class="card lancard" id="lanCard">
+                <h2>Boshqa kompyuter va telefonlardan ochish</h2>
+                <p>Shifoxonadagi boshqa kompyuterlar (registratura, tablo televizori) va bemorlarning telefonlari
+                    <b>shu Wi-Fi yoki tarmoqqa ulangan bo'lsa</b>, brauzerda quyidagi manzilni ochadi:
+                </p>
+                <p class="lanurl" id="lanUrl">—</p>
+                <p class="muted">Manzil ochilmasa: Windows «Brandmauer» (Firewall) so'raganda «Ruxsat berish» ni bosing
+                    yoki
+                    Node.js ga «Частная сеть / Private network» ruxsatini bering. Talondagi QR-kod ham shu manzilga olib
+                    boradi.</p>
+            </div>
+            <div class="card">
+                <h2>Statistika</h2>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shifokor</th>
+                                <th>Bemorlar</th>
+                                <th>Qabul qilindi</th>
+                                <th>O'rtacha kutish</th>
+                                <th>O'rtacha qabul</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statRows"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <h2>Tablo xabari</h2>
+                <label class="field">Tablodagi yurgan satr
+                    <input id="notice" placeholder="Ish vaqti: 8:00 dan 17:00 gacha">
+                </label>
+                <div class="actions">
+                    <button class="btn primary" type="button" id="btnNotice">Saqlash</button>
+                </div>
+            </div>
+
+            <div class="card" id="usersCard">
+                <div class="toolbar">
+                    <h2>Foydalanuvchilar: login, email, telefon, parol</h2>
+                    <button class="btn sm primary" type="button" id="btnNewUser">+ Yangi foydalanuvchi</button>
+                </div>
+                <p class="muted">Har bir shifokorga alohida login bering: u faqat o'z bemorlarini ko'radi va chaqiradi.
+                </p>
+                <p class="muted">Bu ma'lumotlarni faqat admin ko'radi. Parol yoki email o'zgartirilsa, admin Telegramiga
+                    xabar boradi. Parollar shifrlangan holda saqlanadi:
+                    eski parolni hech kim (admin ham) o'qiy olmaydi, admin faqat yangisini o'rnatadi.</p>
+                <div class="tablewrap">
+                    <table class="stack">
+                        <thead>
+                            <tr>
+                                <th>Login</th>
+                                <th>Vazifasi</th>
+                                <th>Shifokor</th>
+                                <th>Email</th>
+                                <th>Telefon</th>
+                                <th>Oxirgi o'zgarish</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="userRows"></tbody>
+                    </table>
+                </div>
+                <form id="userForm" class="subform" autocomplete="off" novalidate hidden>
+                    <h3 id="userTitle"></h3>
+                    <div class="row2">
+                        <label>Vazifasi
+                            <select id="uRole">
+                                <option value="doctor">Shifokor</option>
+                                <option value="registrator">Registrator</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </label>
+                        <label id="uDoctorWrap">Qaysi shifokor
+                            <select id="uDoctor"></select>
+                        </label>
+                    </div>
+                    <div class="row2">
+                        <label>Login (ism, kamida 5 belgi)<input id="uLogin" required minlength="5" maxlength="30"
+                                placeholder="karimov"></label>
+                        <label><span id="uPassLabel">Yangi parol (kamida 6 belgi; o'zgartirmaslik uchun bo'sh
+                                qoldiring)</span>
+                            <span class="inline"><input id="uPass" type="password" autocomplete="new-password"
+                                    minlength="6">
+                                <button class="btn sm" type="button" id="uShow">Ko'rsatish</button></span>
+                        </label>
+                    </div>
+                    <div class="row2">
+                        <label>Email<input id="uEmail" type="email" placeholder="ism@gmail.com"></label>
+                        <label>Telefon<input id="uPhone" type="tel" placeholder="+998 90 123 45 67"></label>
+                    </div>
+                    <div class="actions">
+                        <button class="btn primary" type="submit">Saqlash</button>
+                        <button class="btn" type="button" id="uCancel">Bekor qilish</button>
+                        <button class="btn warn" type="button" id="uDelete">Foydalanuvchini o'chirish</button>
+                    </div>
+                    <p class="error" id="userError" role="alert"></p>
+                </form>
+            </div>
+
+            <div class="card" id="notifyCard">
+                <h2>Xabarnoma va kunlik PDF hisobot</h2>
+                <div class="voice-status" id="reportStatus"></div>
+                <form id="setForm" autocomplete="off">
+                    <div class="setgrid">
+                        <fieldset class="setbox">
+                            <legend>Gmail: kunlik PDF hisobot</legend>
+                            <label>Yuboruvchi Gmail manzili<input id="sMailUser" type="email"
+                                    placeholder="shifoxona@gmail.com"></label>
+                            <label>Gmail App password (16 belgi)<input id="sMailPass" type="password"
+                                    autocomplete="new-password"></label>
+                            <p class="hint-sm">Google hisobi → Xavfsizlik → 2 bosqichli tekshiruvni yoqing → «App
+                                passwords»
+                                (Ilova parollari) bo'limida yangi parol yarating. Hisobot admin emailiga yuboriladi.</p>
+                        </fieldset>
+                        <fieldset class="setbox">
+                            <legend>Telegram bot</legend>
+                            <label>Bot token (@BotFather beradi)<input id="sTgToken" type="password"
+                                    autocomplete="new-password"></label>
+                            <label>Admin chat ID
+                                <span class="inline"><input id="sTgChat" maxlength="30">
+                                    <button class="btn sm" type="button" id="btnChatId">Aniqlash</button></span>
+                            </label>
+                            <p class="hint-sm">Telegram'da botingizni oching va /start yozing, keyin «Aniqlash» ni
+                                bosing.</p>
+                            <label>Telegram'dagi parollar
+                                <select id="sTgPass">
+                                    <option value="hide10">Yashirin, 10 daqiqadan keyin o'chadi (tavsiya)</option>
+                                    <option value="hide60">Yashirin, 1 soatdan keyin o'chadi</option>
+                                    <option value="hide">Yashirin, o'chmaydi</option>
+                                    <option value="off">Parol yuborilmasin (faqat nom va email)</option>
+                                </select>
+                            </label>
+                            <label class="check"><input type="checkbox" id="sTgBooking"> Bemorlar shu bot orqali uydan
+                                navbat ola oladi</label>
+                            <p class="hint-sm" id="botHint">Yoqilsa, bemor botga /start yozib shifokorni tanlaydi va
+                                talon oladi. Navbati yaqinlashganda va chaqirilganda bot xabar beradi.</p>
+                        </fieldset>
+                        <fieldset class="setbox">
+                            <legend>Yandex ovozi (chaqiruv ovozini avtomatik yaratish)</legend>
+                            <label>SpeechKit API kaliti<input id="sYaKey" type="password"
+                                    autocomplete="new-password"></label>
+                            <div class="row2">
+                                <label>Ovoz
+                                    <select id="sYaVoice">
+                                        <option value="zamira">Zamira (ayol)</option>
+                                        <option value="yulduz">Yulduz (ayol)</option>
+                                        <option value="nigora">Nigora (ayol)</option>
+                                    </select>
+                                </label>
+                                <label>Tezlik
+                                    <select id="sYaSpeed">
+                                        <option value="0.8">Sekin</option>
+                                        <option value="0.9">O'rtacha (tavsiya)</option>
+                                        <option value="1">Oddiy</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label>Katalog ID (folder ID, faqat kerak bo'lsa)<input id="sYaFolder"
+                                    maxlength="40"></label>
+                            <p class="hint-sm">Yandex Cloud → SpeechKit uchun servis akkaunt → API kalit yarating. Yangi
+                                shifokor qo'shilganda
+                                uning harfi va xonasi shu ovozda avtomatik yaratiladi.</p>
+                            <button class="btn sm" type="button" id="btnYaSample">Ovozni eshitib ko'rish</button>
+                        </fieldset>
+                    </div>
+                    <div class="actions">
+                        <button class="btn primary" type="submit">Saqlash</button>
+                        <button class="btn" type="button" data-test="telegram">Telegram'ni sinash</button>
+                    </div>
+                    <div class="actions pdfrow">
+                        <label class="field">Kun<input id="pdfDay" class="uzdate" data-min-year="2024"></label>
+                        <button class="btn primary" type="button" data-test="report">Emailga yuborish</button>
+                        <button class="btn" type="button" id="btnPdf">PDF hisobotni yuklab olish</button>
+                    </div>
+                    <p class="error" id="setError" role="alert"></p>
+                </form>
+            </div>
+            <div class="card" id="statsCard">
+                <div class="toolbar">
+                    <h2>Davr bo'yicha statistika</h2>
+                    <select id="stPeriod">
+                        <option value="0">Bugun</option>
+                        <option value="6" selected>Oxirgi 7 kun</option>
+                        <option value="29">Oxirgi 30 kun</option>
+                        <option value="89">Oxirgi 3 oy</option>
+                        <option value="364">Oxirgi 1 yil</option>
+                    </select>
+                </div>
+                <div class="hstats" id="stTotal"></div>
+                <div class="tablewrap">
+                    <table class="stack">
+                        <thead>
+                            <tr>
+                                <th>Shifokor</th>
+                                <th>Bemorlar</th>
+                                <th>Qabul qilindi</th>
+                                <th>Bekor / o'tkazildi</th>
+                                <th>O'rtacha kutish</th>
+                                <th>O'rtacha qabul</th>
+                                <th>Kassa (to'langan)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stDocs"></tbody>
+                    </table>
+                </div>
+                <div class="stdays" id="stDays"></div>
+            </div>
+
+            <div class="card" id="auditCard">
+                <div class="toolbar">
+                    <h2>Amallar jurnali: kim, qachon, nima qildi</h2>
+                    <input id="auDay" class="uzdate" data-min-year="2024">
+                    <select id="auLogin"></select>
+                    <input type="search" id="auSearch" placeholder="Qidirish: talon, ism, amal">
+                </div>
+                <div class="tablewrap auditwrap">
+                    <table class="stack">
+                        <thead>
+                            <tr>
+                                <th>Vaqt</th>
+                                <th>Foydalanuvchi</th>
+                                <th>Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auRows"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" id="backupCard">
+                <h2>Zaxira nusxa</h2>
+                <div class="voice-status" id="backupStatus"></div>
+                <p class="muted">Server har kuni barcha ma'lumotlarning nusxasini <b>zaxira</b> papkasiga o'zi saqlaydi
+                    (oxirgi 30 kun).
+                    Kompyuter buzilsa ham ma'lumot yo'qolmasligi uchun haftada bir marta «Zaxirani yuklab olish» ni
+                    bosib,
+                    faylni fleshka yoki boshqa joyga saqlang. <b>maxfiy.key</b> faylini ham bir marta nusxalab qo'ying.
+                    Tiklash: serverni to'xtating, zaxira faylini <b>data.json</b> nomi bilan papkaga qo'ying va serverni
+                    yoqing.</p>
+                <div class="actions"><button class="btn primary" type="button" id="btnBackup">Zaxirani yuklab
+                        olish</button></div>
+            </div>
+
+            <div class="card" id="voiceCard">
+                <div class="toolbar">
+                    <h2>Chaqiruv ovozi (o'zbekcha)</h2>
+                    <button class="btn sm primary" id="btnVoiceTest" type="button">Sinab eshitish</button>
+                </div>
+                <div class="voice-status" id="voiceStatus"></div>
+                <div class="actions autoclips" id="autoClips">
+                    <button class="btn primary" type="button" id="btnAutoMissing">Yetishmaganlarini Yandex ovozida
+                        yaratish</button>
+                    <button class="btn" type="button" id="btnAutoAll">Hammasini Yandex ovozida qayta yaratish</button>
+                </div>
+                <p class="muted">Tablo bemorni faqat o'zbek tilida, ikki marta chaqiradi. Masalan: <i>«Navbat raqami:
+                        Te, bir
+                        yuz o'n besh. Bir yuz birinchi xonaga marhamat qiling.»</i> Chaqiruv quyidagi so'zlardan
+                    yig'iladi. Har birini bir xil, aniq va shoshilmasdan o'qing: «Yozish» tugmasini bosing, matnni
+                    ayting, keyin «To'xtatish» ni bosing. Ovozlar serverda saqlanadi va internetsiz ishlaydi. Tayyor
+                    ovoz
+                    faylini (mp3, wav) «Fayl» tugmasi bilan yuklash ham mumkin.</p>
+                <div class="tablewrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>O'qiladigan matn</th>
+                                <th>Holat</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="clipRows"></tbody>
+                    </table>
+                </div>
+                <input type="file" id="clipFile" accept="audio/*" hidden>
+            </div>
+        </section>
+    </main>
+
+    <div class="overlay" id="login" hidden>
+        <form class="card" id="loginForm" autocomplete="off">
+            <div class="login-brand">
+                <svg class="logo-svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 64 64">
+                    <rect width="64" height="64" rx="16" fill="#0e7a6b" />
+                    <path
+                        d="M27 11h10a3 3 0 0 1 3 3v10h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H40v10a3 3 0 0 1-3 3H27a3 3 0 0 1-3-3V40H14a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3h10V14a3 3 0 0 1 3-3z"
+                        fill="#fff" />
+                    <circle cx="32" cy="32" r="7" fill="#0e7a6b" />
+                    <circle cx="32" cy="32" r="3.2" fill="#7fe0c9" />
+                </svg>
+                <div><b class="hname">Markaziy shifoxona</b><span class="tagline">Sog'ligingiz — markazda</span></div>
+            </div>
+            <h2>Tizimga kirish</h2>
+            <label>Login yoki email<input id="lLogin" required autofocus placeholder="admin"></label>
+            <label>Parol<input id="lPass" type="password" required></label>
+            <button class="btn primary" type="submit">Kirish</button>
+            <button class="btn" type="button" id="btnGuest">Tabloni ochish (kirishsiz)</button>
+            <p class="error" id="loginError" role="alert"></p>
+            <p class="support-login" id="loginSupport" hidden></p>
+        </form>
+        <form class="card" id="passForm" autocomplete="off" novalidate hidden>
+            <h2>Yangi parol qo'ying</h2>
+            <p class="muted" id="passWhy">Siz hamma biladigan oddiy parol bilan kirdingiz. Xavfsizlik uchun o'zingizga
+                yangi parol qo'ying.
+                Yangi parol admin Telegramiga yuboriladi.</p>
+            <label>Yangi parol (kamida 6 belgi)<input id="npPass" type="password" autocomplete="new-password"></label>
+            <label>Yangi parolni qayta yozing<input id="npPass2" type="password" autocomplete="new-password"></label>
+            <button class="btn primary" type="submit">Saqlash va kirish</button>
+            <button class="btn" type="button" id="npCancel">Chiqish</button>
+            <p class="error" id="passError" role="alert"></p>
+        </form>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="myticket" id="myTicket" hidden></div>
+    <script src="qr.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
